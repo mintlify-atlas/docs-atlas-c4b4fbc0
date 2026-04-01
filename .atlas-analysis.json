@@ -1,0 +1,108 @@
+{
+  "projectType": "saas",
+  "projectName": "Digcrate",
+  "projectDescription": "Digcrate is an AI-powered music research workspace for DJs, producers, and crate diggers that queries 20+ data sources through a single conversational agent.",
+  "theme": "almond",
+  "primaryColor": "#d45414",
+  "lightColor": "#f4ece8",
+  "darkColor": null,
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Docs",
+        "groups": [
+          {
+            "group": "Get Started",
+            "pages": [
+              "introduction",
+              "quickstart",
+              "workspace-overview"
+            ]
+          },
+          {
+            "group": "Research Commands",
+            "pages": [
+              "commands/artist",
+              "commands/track",
+              "commands/influence",
+              "commands/story",
+              "commands/show-prep",
+              "commands/news",
+              "commands/radio"
+            ]
+          },
+          {
+            "group": "Connected Services",
+            "pages": [
+              "integrations/overview",
+              "integrations/spotify",
+              "integrations/slack",
+              "integrations/google-docs"
+            ]
+          },
+          {
+            "group": "Plans & Billing",
+            "pages": [
+              "billing/plans",
+              "billing/byok"
+            ]
+          },
+          {
+            "group": "Custom Skills",
+            "pages": [
+              "skills/overview",
+              "skills/creating-skills"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Self-Hosting",
+        "groups": [
+          {
+            "group": "Setup",
+            "pages": [
+              "self-hosting/prerequisites",
+              "self-hosting/environment-variables",
+              "self-hosting/deployment"
+            ]
+          },
+          {
+            "group": "Architecture",
+            "pages": [
+              "self-hosting/architecture",
+              "self-hosting/data-sources"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "keyFeatures": [
+    "Agentic music research across 20+ sources (Discogs, MusicBrainz, Last.fm, Genius, WhoSampled, Bandcamp, Wikipedia, Ticketmaster, and more)",
+    "Interactive OpenUI components — artist profiles, track deep dives, influence chains, story cards, show prep packages rendered at runtime",
+    "Slash commands: /artist, /track, /influence, /story, /prep, /news, /radio",
+    "Connected services via Auth0 Token Vault — Spotify, Slack, Google Docs",
+    "Custom skills — create and save reusable research commands with /create-skill",
+    "Deep Cuts panel — save and publish research as shareable links",
+    "Persistent YouTube audio player with live radio support (30,000+ stations)",
+    "Multi-model support — Claude, GPT-4o, Gemini, Llama, DeepSeek, Mistral via OpenRouter",
+    "Subscription tiers (Free / Pro $15/mo / Team $25/mo) with BYOK option",
+    "Mobile-responsive with speech-to-text and Capacitor-ready for iOS"
+  ],
+  "publicApiSurface": [
+    "POST /api/chat — SSE streaming agentic loop",
+    "GET/POST /api/auth0/connect — OAuth connection initiation",
+    "GET /api/auth0/callback — OAuth callback handler",
+    "GET /api/auth0/status — Connected service status",
+    "POST /api/cuts/publish — Publish Deep Cut as shareable link",
+    "POST /api/stripe/checkout — Create Stripe checkout session",
+    "POST /api/stripe/portal — Open billing portal",
+    "POST /api/webhooks/stripe — Stripe webhook processor",
+    "GET/POST /api/keys — User API key management",
+    "GET/POST /api/skills — Custom skill CRUD",
+    "GET /api/artwork — Spotify artwork proxy",
+    "GET /api/radio-metadata — Radio station metadata",
+    "GET /api/youtube — YouTube data proxy"
+  ]
+}

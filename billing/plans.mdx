@@ -1,0 +1,87 @@
+---
+title: "Plans"
+description: "Free, Pro, and Team plans for every type of music researcher"
+---
+
+Digcrate offers three plans. All plans include access to 20+ data sources, connected services (Spotify, Slack, Google Docs), and the full library of slash commands. Paid plans unlock higher query limits, publishing, cross-session memory, and more custom skills.
+
+## Plan comparison
+
+| Feature | Free | Pro | Team |
+|---|---|---|---|
+| **Price** | $0 | $15/mo | $25/mo |
+| **Agent queries/month** | 10 | 50 | 200 (pooled) |
+| **Saved sessions** | 5 | Unlimited | Unlimited |
+| **Custom skills** | 3 | 20 | 50 |
+| **Scheduled skills** | — | 3 | 10 |
+| **Publishing** (`/publish`) | — | Yes | Yes |
+| **Cross-session memory** | — | Yes | Yes |
+| **Influence caching** | — | Yes | Yes |
+| **Admin dashboard** | — | — | Yes |
+| **Shared org API keys** | — | — | Yes |
+
+### Free
+
+Start researching without a credit card. You get 10 agent queries per month, 5 saved sessions, and up to 3 custom skills. All 20+ data sources are available, and you can connect Spotify, Slack, and Google Docs.
+
+### Pro — $15/mo
+
+The full Digcrate experience. 50 agent queries per month, unlimited sessions, and 20 custom skills. Pro also unlocks:
+
+- **Publishing** — use `/publish telegraph` or `/publish tumblr` to push your research to the web and `/published` to view everything you've shared
+- **Cross-session memory** — Digcrate remembers context across sessions (powered by Mem0)
+- **Influence caching** — influence maps are cached so repeat lookups are instant
+- **Scheduled skills** — run up to 3 custom skills on a schedule
+
+### Team — $25/mo
+
+Designed for radio stations, labels, and music organizations. 200 agent queries pooled across your domain, 50 custom skills, and everything in Pro, plus:
+
+- **Admin dashboard** — see usage across your organization
+- **Shared org keys** — set a single API key that all team members use
+- **Scheduled skills** — run up to 10 custom skills on a schedule
+
+<Note>
+  Team plan accounts must use a work or organization email address. Free email providers (Gmail, Yahoo, Outlook, iCloud, etc.) are not eligible for Team plan creation.
+</Note>
+
+## Rate limits
+
+All plans share the same per-minute rate limits regardless of monthly quota:
+
+| Limit | Value |
+|---|---|
+| Agent queries per minute | 5 |
+| Chat messages per minute | 30 |
+
+These are soft limits that reset every 60 seconds. If you hit a rate limit, wait a moment and try again.
+
+## Pro-only commands
+
+The following slash commands require a Pro or Team plan:
+
+- `/publish` — publish research to Telegraph or Tumblr
+- `/published` — list everything you've published
+
+Running either command on the Free plan will prompt you to upgrade.
+
+## Managing your subscription
+
+Billing is handled by Stripe. To manage your subscription:
+
+1. Open **Settings** in the sidebar
+2. Go to the **Plan** tab
+3. Click **Manage subscription** to open the Stripe billing portal
+
+From the billing portal you can:
+
+- Upgrade or downgrade your plan
+- Update your payment method
+- View past invoices
+- Cancel your subscription
+
+Cancellations take effect at the end of the current billing period. You keep Pro or Team access until then.
+
+## BYOK — bring your own key
+
+If you have your own Anthropic or OpenRouter API key, you can connect it to bypass monthly query limits entirely. See [Bring your own key](/billing/byok).

@@ -1,80 +1,80 @@
 ---
-title: "Quickstart"
-description: "Start building awesome documentation in minutes"
+title: "Quick Start"
+description: "Get from sign-up to your first research query in under 5 minutes"
 ---
 
-## Get started in three steps
+<Steps>
+  <Step title="Sign up at digcrate.app">
+    Go to [digcrate.app](https://digcrate.app) and create an account. Sign-in is handled by Clerk — you can use email or an OAuth provider.
 
-Get your documentation site running locally and make your first customization.
+    On your first sign-in, a quick start wizard walks you through adding an API key. You can skip this and use the 10 free queries included on the Free plan.
+  </Step>
 
-### Step 1: Set up your local environment
+  <Step title="Start a new session">
+    Click **New Chat** in the sidebar, or press `Cmd+N`. Each session is an independent research conversation. Your sessions are saved automatically and appear in the sidebar under **Recents**.
 
-<AccordionGroup>
-  <Accordion icon="copy" title="Clone your docs locally">
-    During the onboarding process, you created a GitHub repository with your docs content if you didn't already have one. You can find a link to this repository in your [dashboard](https://dashboard.mintlify.com).
-    
-    To clone the repository locally so that you can make and preview changes to your docs, follow the [Cloning a repository](https://docs.github.com/en/repositories/creating-and-managing-repositories/cloning-a-repository) guide in the GitHub docs.
-  </Accordion>
-  <Accordion icon="rectangle-terminal" title="Start the preview server">
-    1. Install the Mintlify CLI: `npm i -g mint`
-    2. Navigate to your docs directory and run: `mint dev`
-    3. Open `http://localhost:3000` to see your docs live!
-    
-    <Tip>Your preview updates automatically as you edit files.</Tip>
-  </Accordion>
-</AccordionGroup>
+    <Tip>
+      On mobile, tap the hamburger menu to open the sidebar and start a new session.
+    </Tip>
+  </Step>
 
-### Step 2: Deploy your changes
+  <Step title="Run your first query">
+    Type your question in the chat input and press **Enter**. The simplest way to start is with the `/artist` command:
 
-<AccordionGroup>
-  <Accordion icon="github" title="Install our GitHub app">
-    Install the Mintlify GitHub app from your [dashboard](https://dashboard.mintlify.com/settings/organization/github-app).
-    
-    Our GitHub app automatically deploys your changes to your docs site, so you don't need to manage deployments yourself.
-</Accordion>
-<Accordion icon="palette" title="Update your site name and colors">
-    For a first change, let's update the name and colors of your docs site.
+    ```
+    /artist MF DOOM
+    ```
 
-    1. Open `docs.json` in your editor.
-    2. Change the `"name"` field to your project name.
-    3. Update the `"colors"` to match your brand.
-    4. Save and see your changes instantly at `http://localhost:3000`.
+    The agent searches across MusicBrainz, Discogs, Last.fm, Genius, YouTube, and more, then renders an interactive **ArtistProfile** component directly in the chat. Click it to open the full profile in the **Deep Cuts** panel on the right.
 
-    <Tip>Try changing the primary color to see an immediate difference!</Tip>
-  </Accordion>
-</AccordionGroup>
+    You can also ask in plain language — the agent handles both:
 
-### Step 3: Go live
+    ```
+    Who influenced Flying Lotus?
+    What's the story behind Donuts?
+    Map the LA beat scene
+    ```
+  </Step>
 
-<Accordion icon="rocket" title="Publish your docs">
-  1. Commit and push your changes.
-  2. Your docs will update and be live in moments!
-</Accordion>
+  <Step title="Save research to Deep Cuts">
+    When the agent returns a rich component (an artist profile, influence map, playlist, or show prep package), it automatically appears in the **Deep Cuts** panel. The panel saves everything from your current session so you can switch between results using the dropdown selector at the top.
 
-## Next steps
+    To share a result, click **Publish** in the Deep Cuts header. This generates a shareable link at `digcrate.app/cuts/[id]` and copies it to your clipboard.
 
-Now that you have your docs running, explore these key features:
+    <Note>
+      Publishing requires a Pro or Team plan. On the Free plan, results are visible only within your session.
+    </Note>
+  </Step>
+</Steps>
 
-<CardGroup cols={2}>
+## Slash commands
 
-<Card title="Write Content" icon="pen-to-square" href="/essentials/markdown">
-  Learn MDX syntax and start writing your documentation.
-</Card>
+Type `/` in the chat input to see the full command menu. Use arrow keys to navigate and `Tab` or `Enter` to select.
 
-<Card title="Customize style" icon="palette" href="/essentials/settings">
-  Make your docs match your brand perfectly.
-</Card>
+| Command | What it does |
+|---|---|
+| `/artist [name]` | Full artist deep dive — tabbed discography, influence connections, media, top tracks |
+| `/track [song] [artist]` | Track deep dive — credits, samples (WhoSampled), lyrics (Genius), vinyl pressings (Discogs) |
+| `/influence [artist]` | Interactive influence map tracing connections through reviews, Last.fm similarity, and Perplexity research |
+| `/story [topic]` | Narrative deep dive with chapters, YouTube embeds, key tracks, and people cards |
+| `/prep [station]: [setlist]` | Full radio show prep — track context, talk breaks, social copy, interview prep |
+| `/news [station] [count]` | Daily music news segment from RSS feeds and web search |
+| `/radio [genre or station]` | Search and stream any of 30,000+ live radio stations |
+| `/create-skill [description]` | Teach Digcrate a new reusable command |
+| `/skills` | List, enable, disable, and edit your custom skills |
+| `/publish telegraph` | Publish research to a shareable Telegraph article (Pro) |
 
-<Card title="Add code examples" icon="square-code" href="/essentials/code">
-  Include syntax-highlighted code blocks.
-</Card>
+## Add your own API key (BYOK)
 
-<Card title="API documentation" icon="code" href="/api-reference/introduction">
-  Auto-generate API docs from OpenAPI specs.
-</Card>
+The Free plan includes 10 agent queries per month. To get unlimited queries, bring your own key from Anthropic or OpenRouter.
 
-</CardGroup>
+1. Open **Settings** (`Shift+S` or the gear icon in the sidebar).
+2. Go to the **API Keys** tab.
+3. Paste your Anthropic key (`sk-ant-...`) or OpenRouter key.
+4. Click **Save** — your key is encrypted and stored securely.
 
-<Note>
-  **Need help?** See our [full documentation](https://mintlify.com/docs) or join our [community](https://mintlify.com/community).
-</Note>
+With a BYOK key, queries run against your key with no monthly cap.
+
+<Tip>
+  OpenRouter gives you access to multiple models (GPT-4o, Gemini 2.5, Llama 4, DeepSeek R1, Mistral Large) in addition to Claude. Use the model selector in the chat header to switch.
+</Tip>
